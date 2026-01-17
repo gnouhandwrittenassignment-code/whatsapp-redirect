@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IGNOU Handwritten Assignments</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #1e3a5f 0%, #0f172a 50%, #1e293b 100%);
+      color: #fff;
+      text-align: center;
+    }
+    .container { max-width: 500px; margin: auto; padding: 50px 20px;}
+    .pulse-ring { animation: pulse-ring 1.5s ease-out infinite; background: #25D366; border-radius: 50%; width: 80px; height: 80px; margin: 20px auto;}
+    @keyframes pulse-ring { 0% { transform: scale(0.8); opacity: 1; } 100% { transform: scale(1.8); opacity: 0; }}
+    .whatsapp-btn { display:inline-flex; align-items:center; gap:10px; background:#25D366; padding:12px 25px; border-radius:50px; font-weight:bold; color:white; text-decoration:none; margin-top:20px; transition: all 0.3s ease;}
+    .whatsapp-btn:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 12px 40px rgba(37, 211, 102, 0.5);}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1 style="font-size:2rem; font-weight:800;">IGNOU Handwritten Assignments</h1>
+    <p style="margin:10px 0; font-size:1.1rem;">✍️ 100% Handwritten | ⚡ On-Time Delivery | 💯 Quality Guaranteed</p>
+    
+    <div class="pulse-ring"></div>
+    <p style="margin-top:20px; font-size:1.2rem; color:#facc15;">⚡ WhatsApp खुल रहा है...</p>
+    
+    <!-- Backup Button -->
+    <a id="whatsapp-btn" href="#" target="_blank" class="whatsapp-btn">
+      WhatsApp पर Chat करें
+    </a>
+  </div>
+
+  <script>
+    // ==== ✅ Change your number here ====
+    const myNumber = "6398584788"; // tumhara WhatsApp number with country code
+    const message = "Hi! मुझे IGNOU Assignment चाहिए। YouTube Ad से आया हूं।";
+
+    // Function to get WhatsApp URL
+    function getWhatsAppUrl() {
+      return `https://wa.me/${myNumber}?text=${encodeURIComponent(message)}`;
+    }
+
+    // Auto redirect after short delay (1 second)
+    setTimeout(() => {
+      window.location.href = getWhatsAppUrl();
+    }, 1000); // 1 second delay
+
+    // Set backup button href
+    const btn = document.getElementById("whatsapp-btn");
+    if(btn) btn.href = getWhatsAppUrl();
+  </script>
+</body>
+</html>
